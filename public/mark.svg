@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Statuscraft">
+  <!-- Statuscraft mark: a report card with three RAG status dots, each leading a line of the report. -->
+  <defs>
+    <linearGradient id="sc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a5452"/>
+      <stop offset="1" stop-color="#139089"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sc-bg)"/>
+  <circle cx="18" cy="20" r="5" fill="#86e3ab"/>
+  <rect x="28" y="16.5" width="22" height="7" rx="3.5" fill="#ffffff"/>
+  <circle cx="18" cy="32" r="5" fill="#ffcf5c"/>
+  <rect x="28" y="28.5" width="17" height="7" rx="3.5" fill="#ffffff" fill-opacity=".88"/>
+  <circle cx="18" cy="44" r="5" fill="#ff8f7e"/>
+  <rect x="28" y="40.5" width="12" height="7" rx="3.5" fill="#ffffff" fill-opacity=".76"/>
+  <path d="M44 44.2l3.2 3.2 6-7" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

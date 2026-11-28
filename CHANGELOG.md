@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to Statuscraft (repo: `status-report-coach`) are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-27
+
+### Added
+- Status report coach: paste rough notes with optional project, reporting period, overall status (Green/Amber/Red) and audience, and get an outcome-first report with Overall Status, Highlights, Lowlights, Risks & Mitigations, Asks/Decisions Needed and Next Steps.
+- Tone (Executive, Team, Partner) and length (Brief, Standard, Detailed) controls, AI RAG suggestion with rationale, and an on-device quick RAG check.
+- "Improve this bullet" with 2 to 3 alternative phrasings; editable, movable and deletable bullets; side-by-side view of original notes and report.
+- Copy as plain text for Outlook, Teams and Word (no markdown symbols), copy as a tab-separated table for Excel and email, and Markdown export.
+- Editable report templates (section names, order, guidance, rules) with three built-ins; save, duplicate, import and export as JSON.
+- Saved reports in the browser and "Start from last week's report".
+- No-key fallback: "Copy prompt" for any AI chat tool and "Paste AI reply" to turn the answer into an editable report.
+- Bring-your-own-key AI calls (Anthropic, OpenAI, Gemini, OpenRouter, local Ollama), reusing Promptvault's provider code: memory-only keys by default, opt-in remember per provider, Forget key / Forget all, masked keys, per-provider key isolation, Refresh models and custom model ids. Every request shows exactly what will be sent first, and streams with a Stop button.
+- Persistent safety banner and a "Redact names" helper that swaps names and emails for placeholders before sending, with a local "Put real names back".
+- JSON backup export/import (merge or replace) and "Reset all data" with confirmation.
+- Branding: Statuscraft logo (a report card with RAG status dots), favicon, PWA icons (192, 512, maskable, Apple touch) and a teal and ember palette for light and dark mode.
+- Installable, offline-capable PWA with an "Install app" button in the header (shown only when the browser can install it; iPhone and iPad get Add to Home Screen steps).
+- Strict production Content Security Policy: connect-src allows only the site, the four provider APIs, a local Ollama server and the visit counter.
+- In-app Feedback menu that opens pre-filled GitHub issue forms (bug report and feature request), plus CONTRIBUTING.md with the triage flow.
+- Anonymous visit counter in the footer via [Abacus](https://github.com/JasonLovesDoggo/abacus): one hit per session, never sends notes, reports, names or keys. Skipped on localhost and when Do Not Track or Global Privacy Control is on.
+- Studio credit in the footer (Silverlight DevTech mark, copyright, license link, "More apps" link to https://lance6x5.github.io/), `LICENSE.md` (PolyForm Noncommercial 1.0.0), and README License and Trademarks sections.
+- Unit tests for providers and key isolation, prompt assembly, reply parsing (JSON and plain text), plain-text / TSV / Markdown output, redaction, the RAG check, templates, backups, the send preview, feedback URLs and the visit counter.
+
+[Unreleased]: https://github.com/lance6x5/status-report-coach/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lance6x5/status-report-coach/releases/tag/v1.0.0
