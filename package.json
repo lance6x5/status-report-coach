@@ -1,7 +1,7 @@
 {
   "name": "status-report-coach",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Statuscraft - turn rough project notes into clear, outcome-first status reports. Bring your own AI key, or copy the prompt into any AI chat tool.",
   "author": "Silverlight DevTech",
@@ -18,8 +18,14 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.0.0",
-    "vite-plugin-pwa": "^1.0.1",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^1.3.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": {
+      ".": "^14.0.7",
+      "minimatch": "^11.0.1"
+    }
   }
 }
