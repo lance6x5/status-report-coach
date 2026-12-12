@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Changed
+- New look: the forecast desk. Project health now reads like a TV weather report. Green, Amber and Red appear as Sunny (on track), Cloudy (at risk) and Storm (blocked), always with a weather symbol and words, in the editor, the saved-reports list and the preview. Copied and exported reports still say Green, Amber and Red.
+- Forecast blue, sun yellow, storm slate and crisp white, with a matching dark theme (the late-night bulletin). Isobar contour lines run behind the header and the empty screens. Headings use Encode Sans Expanded and the interface uses Encode Sans, both bundled with the app (nothing is downloaded).
+- Your notes come first: the notes box now sits at the top of the Write page, with report details (project, period, audience) and style (tone, length, status, template) grouped below it. Tone and length are one-tap choices instead of drop-downs.
+- Clearer next step: without an AI key, "Copy prompt" and "Paste AI reply" are the main buttons; with a key, "Generate report…" is. The other paths stay one click away.
+- The overall status is now four labelled choices (On track, At risk, Blocked, Not set) beside a large weather symbol, with the AI's suggestion right under it.
+- Bullet tools use drawn icons with 44px touch targets and stay quiet until you point at or tab into a bullet, so the report reads like a report. A new bullet gets the cursor straight away.
+- Friendlier empty states: the report panel explains the three steps and the forecast symbols and offers sample notes; an empty saved-reports list says what will appear there.
+- On phones the menu scrolls sideways in one row instead of wrapping, and the report view buttons collapse to icons.
+- New app icon and logo: a sun behind a cloud that carries two report lines.
+
+### Added
+- Outlook strip: the next five dated milestones found in your report ("Dry run on Dec 14", "Decision needed by Friday"), each with its weekday, how far away it is and a forecast taken from its wording. Worked out on your device.
+- Preview: a read-only bulletin view of the finished report, with the forecast, the one-line summary as a caption, every section and the outlook, so you can check it before copying.
+- Copy with formatting: copies the report as rich text with real headings and bullet lists for Outlook, Teams and Word (plain text is included for apps that don't take formatting).
+- Ctrl+Enter (Cmd+Enter on Mac) in the notes box generates the report, or copies the prompt when no key is set.
+- Unit tests for date finding, the outlook, the status wording check and the formatted copy.
+
+
 ## [1.0.1] - 2026-12-02
 
 ### Security
@@ -35,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Studio credit in the footer (Silverlight DevTech mark, copyright, license link, "More apps" link to https://lance6x5.github.io/), `LICENSE.md` (PolyForm Noncommercial 1.0.0), and README License and Trademarks sections.
 - Unit tests for providers and key isolation, prompt assembly, reply parsing (JSON and plain text), plain-text / TSV / Markdown output, redaction, the RAG check, templates, backups, the send preview, feedback URLs and the visit counter.
 
-[Unreleased]: https://github.com/lance6x5/status-report-coach/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lance6x5/status-report-coach/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lance6x5/status-report-coach/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/lance6x5/status-report-coach/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lance6x5/status-report-coach/releases/tag/v1.0.0

@@ -24,6 +24,15 @@ function facts(notes) {
 
 const hits = (list, patterns) => list.filter((f) => patterns.some((re) => re.test(f)));
 
+/** One piece of text: 'Red' for a blocker or missed date, 'Amber' for a risk or delay, 'Green' for progress, '' otherwise. */
+export function classifyText(text) {
+  const t = String(text || '');
+  if (RED.some((re) => re.test(t))) return 'Red';
+  if (AMBER.some((re) => re.test(t))) return 'Amber';
+  if (GREEN.some((re) => re.test(t))) return 'Green';
+  return '';
+}
+
 /**
  * @returns {{ status: 'Green'|'Amber'|'Red'|'', rationale: string, evidence: string[] }}
  */

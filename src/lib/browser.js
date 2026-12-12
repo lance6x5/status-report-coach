@@ -23,6 +23,25 @@ export async function copyText(text) {
   }
 }
 
+/**
+ * Copy rich text (HTML) with a plain-text twin, so email and document apps paste
+ * formatting and plain editors still get clean text. Falls back to plain text.
+ */
+export async function copyRich(html, text) {
+  try {
+    if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) throw new Error('no rich clipboard');
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' }),
+      }),
+    ]);
+    return true;
+  } catch {
+    return copyText(text);
+  }
+}
+
 export function downloadJson(data, filename) {
   downloadText(JSON.stringify(data, null, 2), filename, 'application/json');
 }

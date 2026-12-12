@@ -3,6 +3,7 @@ import { normalizeTemplate, duplicateTemplate, exportTemplates, parseTemplatesIm
 import { downloadJson, readFileText } from '../lib/browser.js';
 import { newId } from '../lib/id.js';
 import ConfirmDialog from './ConfirmDialog.jsx';
+import Icon from './Icons.jsx';
 
 /** Editor for one custom template: name, ordered sections and rules. */
 function TemplateEditor({ initial, onSave, onCancel }) {
@@ -65,10 +66,10 @@ function TemplateEditor({ initial, onSave, onCancel }) {
               </div>
               <div className="actions start tight">
                 <button type="button" className="btn small" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move section ${i + 1} up`}>
-                  ↑ Up
+                  <Icon name="up" size={18} /> Up
                 </button>
                 <button type="button" className="btn small" onClick={() => move(i, 1)} disabled={i === sections.length - 1} aria-label={`Move section ${i + 1} down`}>
-                  ↓ Down
+                  <Icon name="down" size={18} /> Down
                 </button>
                 <button type="button" className="btn small danger" onClick={() => setSections((l) => l.filter((_, j) => j !== i))} disabled={sections.length === 1}>
                   Remove
@@ -83,7 +84,7 @@ function TemplateEditor({ initial, onSave, onCancel }) {
           disabled={sections.length >= MAX_SECTIONS}
           onClick={() => setSections((l) => [...l, { id: '', name: 'New section', kind: 'bullets', guidance: '', key: newId('k') }])}
         >
-          + Add section
+          <Icon name="plus" size={18} /> Add section
         </button>
         <p className="small muted">Only one section can be the one-line overall status; extra ones become bullet lists.</p>
       </fieldset>
@@ -154,19 +155,21 @@ export default function TemplatesPage({ templates, activeId, onSave, onDelete, o
   }
 
   return (
-    <section aria-labelledby={`${uid}-h`}>
+    <section className="page" aria-labelledby={`${uid}-h`}>
+      <div className="page-head">
       <h1 id={`${uid}-h`}>Templates</h1>
       <p className="muted">
         A template sets the report's section names, their order and the writing rules the AI follows. Built-in templates
         can't be changed: duplicate one to make your own.
       </p>
+      </div>
       <ul className="template-list">
         {templates.map((t) => (
           <li key={t.id} className="report-row">
             <div className="row-main">
               <h2 className="row-title">
                 {t.name} {t.builtIn ? <span className="badge">Built-in</span> : <span className="badge">Custom</span>}{' '}
-                {t.id === activeId && <span className="badge active">In use</span>}
+                {t.id === activeId && <span className="badge active"><Icon name="check" size={14} /> In use</span>}
               </h2>
               <p className="small muted">{t.sections.map((s) => s.name).join(' · ')}</p>
               <p className="small muted">

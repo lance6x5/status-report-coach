@@ -3,7 +3,8 @@ import { reportTitle, formatDate } from '../lib/history.js';
 import { findTemplate } from '../lib/templates.js';
 import { toMarkdown, toPlainText, fileName } from '../lib/format.js';
 import { copyText, downloadText } from '../lib/browser.js';
-import { RagPill } from './ReportEditor.jsx';
+import { ForecastBadge, WeatherSymbol, Isobars } from './Forecast.jsx';
+import Icon from './Icons.jsx';
 import ConfirmDialog from './ConfirmDialog.jsx';
 
 /** Saved reports (stored in this browser). */
@@ -15,30 +16,44 @@ export default function ReportsPage({ reports, templates, loaded, onOpen, onDele
   const list = q ? reports.filter((r) => `${reportTitle(r)} ${r.options?.audience || ''}`.toLowerCase().includes(q)) : reports;
 
   return (
-    <section aria-labelledby={`${uid}-h`}>
-      <h1 id={`${uid}-h`}>Saved reports</h1>
-      <p className="muted">
-        Reports you save are kept in this browser only. Open one to edit it, or use “Start from last week's report” on the
-        Write page to build this week's update from the most recent one.
-      </p>
+    <section className="page" aria-labelledby={`${uid}-h`}>
+      <div className="page-head">
+        <h1 id={`${uid}-h`}>Saved reports</h1>
+        <p className="muted">
+          Kept in this browser only, newest first. Open one to edit it, or use “Start from last report” on the Write page to
+          build this week's update from the most recent one.
+        </p>
+      </div>
       {reports.length > 3 && (
-        <div className="field">
+        <div className="field filter-field">
           <label htmlFor={`${uid}-q`}>Filter by project, period or audience</label>
           <input id={`${uid}-q`} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
       )}
       {!loaded ? (
-        <p>Loading…</p>
+        <p role="status">Loading saved reports…</p>
       ) : list.length === 0 ? (
-        <div className="empty">
-          <p>{reports.length ? 'No reports match that filter.' : 'No saved reports yet.'}</p>
-          {!reports.length && (
+        <div className="forecast-empty compact">
+          <Isobars className="fe-isobars" />
+          <div className="fe-body">
+            <h2>{reports.length ? 'No reports match that filter' : 'No saved reports yet'}</h2>
             <p>
-              <a className="btn primary" href="#/">
-                Write a report
-              </a>
+              {reports.length
+                ? 'Try a different project, period or audience.'
+                : 'Save a report from the Write page and it appears here with its forecast. Next week, “Start from last report” builds on it.'}
             </p>
-          )}
+            <div className="actions start">
+              {reports.length ? (
+                <button type="button" className="btn" onClick={() => setQuery('')}>
+                  Clear filter
+                </button>
+              ) : (
+                <a className="btn primary" href="#/">
+                  Write a report
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       ) : (
         <ul className="report-list">
@@ -47,14 +62,15 @@ export default function ReportsPage({ reports, templates, loaded, onOpen, onDele
             const meta = { project: r.options?.project, period: r.options?.period, audience: r.options?.audience };
             return (
               <li key={r.id} className="report-row">
+                <WeatherSymbol status={r.report.overall.status} size={44} className="row-symbol" />
                 <div className="row-main">
                   <h2 className="row-title">
                     <button type="button" className="link-btn" onClick={() => onOpen(r)}>
                       {reportTitle(r)}
                     </button>
                   </h2>
-                  <p className="small muted">
-                    <RagPill status={r.report.overall.status} /> {r.report.overall.summary || 'No summary'}
+                  <p className="row-status">
+                    <ForecastBadge status={r.report.overall.status} /> <span>{r.report.overall.summary || 'No summary'}</span>
                   </p>
                   <p className="small muted">
                     Updated {formatDate(r.updatedAt)} · {tpl.name}
@@ -63,20 +79,24 @@ export default function ReportsPage({ reports, templates, loaded, onOpen, onDele
                 </div>
                 <div className="row-actions">
                   <button type="button" className="btn small" onClick={() => onOpen(r)}>
-                    Open
+                    <Icon name="pencil" size={18} /> Open
                   </button>
                   <button
                     type="button"
-                    className="btn small"
+                    className="btn small ghost"
                     onClick={async () => notify((await copyText(toPlainText(r.report, meta, tpl))) ? 'Copied as plain text' : 'Copy failed')}
                   >
-                    Copy
+                    <Icon name="copy" size={18} /> Copy
                   </button>
-                  <button type="button" className="btn small" onClick={() => downloadText(toMarkdown(r.report, meta, tpl), fileName(meta, 'md', new Date(r.updatedAt)), 'text/markdown')}>
-                    Markdown
+                  <button
+                    type="button"
+                    className="btn small ghost"
+                    onClick={() => downloadText(toMarkdown(r.report, meta, tpl), fileName(meta, 'md', new Date(r.updatedAt)), 'text/markdown')}
+                  >
+                    <Icon name="markdown" size={18} /> Markdown
                   </button>
-                  <button type="button" className="btn small danger" onClick={() => setConfirm(r)}>
-                    Delete
+                  <button type="button" className="btn small ghost danger" onClick={() => setConfirm(r)} aria-label={`Delete ${reportTitle(r)}`}>
+                    <Icon name="trash" size={18} /> Delete
                   </button>
                 </div>
               </li>

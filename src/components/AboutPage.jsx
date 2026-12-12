@@ -26,8 +26,9 @@ export default function AboutPage() {
             API key, straight from your browser. Or use <strong>Copy prompt</strong> to paste the full instructions into any AI
             chat tool, then <strong>Paste AI reply</strong> to bring the answer back.
           </li>
-          <li>Edit the report, use “Improve” on any bullet for 2 to 3 alternative phrasings, and put real names back locally.</li>
-          <li>Copy it as plain text for Outlook, Teams or Word, copy a tab-separated table for Excel, or export Markdown.</li>
+          <li>Edit the report, use “Improve” on any bullet for 2 to 3 alternative phrasings, and put real names back locally. Set the forecast: Sunny (Green, on track), Cloudy (Amber, at risk) or Storm (Red, blocked).</li>
+          <li>Check it in <strong>Preview</strong>. The outlook strip lists the next five dates found in your bullets, worked out on this device.</li>
+          <li>Copy it as plain text or with formatting for Outlook, Teams or Word, copy a tab-separated table for Excel, or export Markdown.</li>
         </ol>
       </div>
 

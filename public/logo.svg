@@ -1,30 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72" role="img" aria-label="Statuscraft">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Statuscraft">
   <style>
-    .w { fill: #13201f; }
-    .c { fill: #0e6e6b; }
-    .t { fill: #4c5e5c; }
+    .w { fill: #0e1b2b; }
+    .c { fill: #0b4f8f; }
+    .t { fill: #4b5c70; }
     @media (prefers-color-scheme: dark) {
-      .w { fill: #e4efed; }
-      .c { fill: #5fd0c8; }
-      .t { fill: #a0b5b2; }
+      .w { fill: #e6eef7; }
+      .c { fill: #8cc2f5; }
+      .t { fill: #a3b3c6; }
     }
   </style>
-  <defs>
-    <linearGradient id="sc-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a5452"/>
-      <stop offset="1" stop-color="#139089"/>
-    </linearGradient>
-  </defs>
   <g transform="translate(4 4)">
-    <rect width="64" height="64" rx="14" fill="url(#sc-bg)"/>
-    <circle cx="18" cy="20" r="5" fill="#86e3ab"/>
-    <rect x="28" y="16.5" width="22" height="7" rx="3.5" fill="#ffffff"/>
-    <circle cx="18" cy="32" r="5" fill="#ffcf5c"/>
-    <rect x="28" y="28.5" width="17" height="7" rx="3.5" fill="#ffffff" fill-opacity=".88"/>
-    <circle cx="18" cy="44" r="5" fill="#ff8f7e"/>
-    <rect x="28" y="40.5" width="12" height="7" rx="3.5" fill="#ffffff" fill-opacity=".76"/>
-    <path d="M44 44.2l3.2 3.2 6-7" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="#0b3f73"/>
+  <path d="M8 50c10-9 22-12 36-9s16 3 20 1" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.6"/>
+  <path d="M0 40c12-10 26-13 40-10s18 3 24 0" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.6"/>
+  <g stroke="#f6b90f" stroke-width="3" stroke-linecap="round">
+    <path d="M42 8.5v4M52.6 12.9l-2.8 2.8M57 23.5h-4M31.4 12.9l2.8 2.8"/>
   </g>
-  <text x="84" y="40" font-family="Segoe UI, system-ui, -apple-system, Roboto, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5"><tspan class="w">Status</tspan><tspan class="c">craft</tspan></text>
-  <text x="85" y="61" font-family="Segoe UI, system-ui, -apple-system, Roboto, sans-serif" font-size="13" font-weight="600" class="t">Rough notes in. Clear status out.</text>
+  <circle cx="42" cy="23.5" r="7.5" fill="#f6b90f"/>
+  <path d="M17 47h25a8.5 8.5 0 0 0 1.2-16.9A12 12 0 0 0 20.3 28.6 9.3 9.3 0 0 0 17 47z" fill="#ffffff"/>
+  <path d="M21 37.5h15M21 42.5h10" stroke="#0b3f73" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="40" font-family="Encode Sans Expanded, Segoe UI, system-ui, sans-serif" font-size="30" font-weight="700"><tspan class="w">Status</tspan><tspan class="c">craft</tspan></text>
+  <text x="85" y="61" font-family="Encode Sans, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" class="t">Rough notes in. Clear status out.</text>
 </svg>

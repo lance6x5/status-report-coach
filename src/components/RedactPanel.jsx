@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import Icon from './Icons.jsx';
 import { findRedactions, assignPlaceholders, applyRedactions, parseNameList, restoreMap } from '../lib/redact.js';
 
 /**
@@ -49,7 +50,7 @@ export default function RedactPanel({ notes, audience, onApply, onUndo, canUndo,
             <li key={it.value}>
               <label>
                 <input type="checkbox" checked={!skipped.has(it.value.toLowerCase())} onChange={() => toggle(it.value)} />{' '}
-                <span className="redact-value">{it.value}</span> <span aria-hidden="true">→</span>
+                <span className="redact-value">{it.value}</span> <Icon name="arrowRight" size={16} />
                 <span className="visually-hidden"> becomes </span> <code>{it.placeholder}</code>{' '}
                 <span className="small muted">
                   {it.count}× {it.source === 'listed' ? '(your list)' : it.type === 'email' ? '(email)' : ''}

@@ -53,8 +53,8 @@ export default defineConfig({
         name: 'Statuscraft - Status Report Coach',
         short_name: 'Statuscraft',
         description: 'Turn rough project notes into clear, outcome-first status reports. Bring your own AI key.',
-        theme_color: '#0e6e6b',
-        background_color: '#f5f8f8',
+        theme_color: '#0b3f73',
+        background_color: '#f5f8fc',
         display: 'standalone',
         start_url: '/status-report-coach/',
         scope: '/status-report-coach/',
@@ -66,7 +66,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         // No runtimeCaching on purpose: the service worker only serves the precached
         // app shell. Cross-origin calls (AI providers, local Ollama, the anonymous visit

@@ -18,6 +18,7 @@ import TemplatesPage from './components/TemplatesPage.jsx';
 import SettingsPage from './components/SettingsPage.jsx';
 import DataPage from './components/DataPage.jsx';
 import AboutPage from './components/AboutPage.jsx';
+import Icon from './components/Icons.jsx';
 
 function restoreDraft() {
   const d = loadDraft();
@@ -201,14 +202,14 @@ export default function App() {
       </a>
       <Header route={page} />
       <p className="safety-banner" role="note">
-        <span aria-hidden="true">⚠</span> {SAFETY_TEXT}
+        <Icon name="info" size={18} /> <span>{SAFETY_TEXT}</span>
       </p>
       <main id="main" tabIndex={-1} className="main">
         {content}
       </main>
       <Footer />
       <div className="toast" role="status" aria-live="polite">
-        {toast}
+        {toast && <span key={toast}>{toast}</span>}
       </div>
     </div>
   );

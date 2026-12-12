@@ -117,3 +117,35 @@ export function fileName(meta = {}, ext = 'md', date = new Date()) {
   const d = date.toISOString().slice(0, 10);
   return `${slug}-${d}.${ext}`;
 }
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * Simple HTML for "Copy with formatting": pastes into Outlook, Teams and Word as
+ * real headings and bullet lists. Same content as toPlainText (empty sections are
+ * skipped); every value is escaped and only inline styles that email clients keep are used.
+ */
+export function toHtml(report, meta = {}, template) {
+  const font = 'font-family:Segoe UI,Arial,sans-serif;';
+  const out = [`<div style="${font}font-size:11pt;color:#1b2533">`];
+  const title = meta.project ? `${plain(meta.project)} status report` : 'Status report';
+  out.push(`<p style="margin:0 0 4pt;font-size:14pt;font-weight:bold">${esc(title)}</p>`);
+  const facts = [];
+  if (meta.period) facts.push(`Reporting period: ${esc(plain(meta.period))}`);
+  if (meta.audience) facts.push(`Audience: ${esc(plain(meta.audience))}`);
+  if (facts.length) out.push(`<p style="margin:0 0 8pt;color:#4b5c70">${facts.join('<br>')}</p>`);
+  const name = template?.sections.find((s) => s.kind === 'summary')?.name || 'Overall Status';
+  const st = report.overall?.status;
+  const sum = plain(report.overall?.summary || '');
+  if (st || sum) {
+    out.push(`<p style="margin:0 0 8pt"><b>${esc(plain(name))}:</b> ${esc([st, sum].filter(Boolean).join(' - '))}</p>`);
+  }
+  for (const s of report.sections || []) {
+    const bullets = s.bullets.map((b) => plain(b.text)).filter(Boolean);
+    if (!bullets.length) continue;
+    out.push(`<p style="margin:10pt 0 2pt;font-weight:bold">${esc(plain(s.name))}</p>`);
+    out.push(`<ul style="margin:0 0 0 18pt;padding:0">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`);
+  }
+  out.push('</div>');
+  return out.join('\n');
+}
